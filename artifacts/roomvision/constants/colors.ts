@@ -14,46 +14,59 @@
 
 const colors = {
   light: {
-    // Legacy aliases (kept for backward compatibility)
-    text: '#0a0a0a',
-    tint: '#2f95dc',
-
-    // Core surfaces
-    background: '#ffffff',
-    foreground: '#0a0a0a',
-
-    // Cards / elevated surfaces
-    card: '#f9f9f9',
-    cardForeground: '#0a0a0a',
-
-    // Primary action color (buttons, links, active states)
-    primary: '#2f95dc',
-    primaryForeground: '#ffffff',
-
-    // Secondary / less-emphasis interactive surfaces
-    secondary: '#f0f0f0',
-    secondaryForeground: '#1a1a1a',
-
-    // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#f0f0f0',
-    mutedForeground: '#737373',
-
-    // Accent highlights (badges, selected items, focus rings)
-    accent: '#f0f0f0',
-    accentForeground: '#1a1a1a',
-
-    // Destructive actions (delete, error states)
-    destructive: '#ef4444',
+    text: '#24342a',
+    tint: '#41634d',
+    background: '#f5f2e9',
+    foreground: '#24342a',
+    card: '#fffdf7',
+    cardForeground: '#24342a',
+    primary: '#41634d',
+    primaryForeground: '#fffdf7',
+    secondary: '#e9e6db',
+    secondaryForeground: '#34473a',
+    muted: '#ece9df',
+    mutedForeground: '#70796f',
+    accent: '#c7795c',
+    accentForeground: '#fffaf4',
+    destructive: '#b64e3b',
     destructiveForeground: '#ffffff',
-
-    // Borders and input outlines
-    border: '#e5e5e5',
-    input: '#e5e5e5',
+    border: '#dcd9ce',
+    input: '#dcd9ce',
+    softSage: '#dce7d9',
+    heroOverlayStart: 'rgba(28, 43, 34, 0.03)',
+    heroOverlayEnd: 'rgba(28, 43, 34, 0.86)',
+    heroTag: 'rgba(31, 47, 38, 0.52)',
+    heroForeground: '#fffdf7',
+    heroCaption: 'rgba(255, 253, 247, 0.84)',
+  },
+  dark: {
+    text: '#f4f1e7',
+    tint: '#9ebc9c',
+    background: '#171e19',
+    foreground: '#f4f1e7',
+    card: '#222b24',
+    cardForeground: '#f4f1e7',
+    primary: '#9ebc9c',
+    primaryForeground: '#18251c',
+    secondary: '#303b32',
+    secondaryForeground: '#edf1e8',
+    muted: '#2b342d',
+    mutedForeground: '#aeb7ac',
+    accent: '#dc9d7e',
+    accentForeground: '#281c17',
+    destructive: '#e08371',
+    destructiveForeground: '#321410',
+    border: '#3b473d',
+    input: '#3b473d',
+    softSage: '#344438',
+    heroOverlayStart: 'rgba(10, 17, 12, 0.02)',
+    heroOverlayEnd: 'rgba(10, 17, 12, 0.9)',
+    heroTag: 'rgba(10, 17, 12, 0.58)',
+    heroForeground: '#f4f1e7',
+    heroCaption: 'rgba(244, 241, 231, 0.84)',
   },
 
-  // Border radius (in px). Sync from the sibling web artifact's --radius
-  // CSS variable. This value applies to cards, buttons, inputs, and modals.
-  radius: 8,
+  radius: 20,
 };
 
 export default colors;

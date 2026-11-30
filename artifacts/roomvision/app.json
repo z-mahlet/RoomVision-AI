@@ -7,15 +7,46 @@
     "icon": "./assets/images/icon.png",
     "scheme": "roomvision",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#f5f2e9",
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain"
+    },
     "ios": {
       "supportsTablet": false
     },
-    "android": {},
+    "android": {
+      "permissions": ["android.permission.CAMERA"],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
     "web": {
       "favicon": "./assets/images/icon.png",
       "output": "static"
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "RoomVision uses your camera to photograph a room.",
+          "photosPermission": "RoomVision uses a photo you choose to create a room redesign."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "RoomVision saves your redesigns to your photo library when you ask it to.",
+          "savePhotosPermission": "RoomVision saves your redesigns to your photo library when you ask it to.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": ["photo"]
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true

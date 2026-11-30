@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: roomvision
+    description: AI room redesign
 paths:
   /healthz:
     get:
@@ -24,6 +26,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /roomvision/generate:
+    post:
+      operationId: generateRoomDesign
+      tags: [roomvision]
+      summary: Redesign a room photo using AI
+      description: Uses the uploaded room photo and design preferences to create a visual redesign.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomDesignRequest"
+      responses:
+        "200":
+          description: Generated room redesign
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoomDesignResponse"
+        "400":
+          description: The request could not be processed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: The room photo is too large
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: The short-term generation limit was reached
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: The image service did not return a redesign
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +78,53 @@ components:
           type: string
       required:
         - status
+    RoomDesignRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        imageBase64:
+          type: string
+          minLength: 1
+          maxLength: 10000000
+          description: Base64-encoded JPEG, PNG, or WebP room photograph, capped for inline image processing.
+        mimeType:
+          type: string
+          enum: [image/jpeg, image/png, image/webp]
+        roomType:
+          type: string
+          enum: [living-room, bedroom, kitchen, bathroom, dining-room, home-office]
+        transformationMode:
+          type: string
+          enum: [complete-transformation, room-improvement]
+        style:
+          type: string
+          enum: [modern, minimalist, scandinavian, industrial, rustic, traditional, luxury, bohemian]
+        instructions:
+          type: string
+          maxLength: 1200
+        budgetAmount:
+          type: number
+          minimum: 0
+          maximum: 100000000
+        currency:
+          type: string
+          enum: [USD, KES, EUR]
+      required: [imageBase64, mimeType, roomType, transformationMode, style]
+    RoomDesignResponse:
+      type: object
+      properties:
+        imageBase64:
+          type: string
+        mimeType:
+          type: string
+          enum: [image/png, image/jpeg, image/webp]
+        note:
+          type: string
+      required: [imageBase64, mimeType]
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
 
